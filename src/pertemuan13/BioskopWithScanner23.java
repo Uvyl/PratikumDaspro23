@@ -31,10 +31,15 @@ public class BioskopWithScanner23 {
 
             if ( baris < 1 || baris > penonton.length || kolom < 1 || kolom > penonton[[0].length]) {
                 System.out.println("Baris atau kolom tidak tersedia");
-            } else { 
-                penonton[baris - 1][kolom - 1] = nama;   
+                continue;
+            } if (penonton[baris - 1][kolom - 1 ] != null) {
+                System.out.println("Kursi sudah terisi oleh" + penonton[baris - 1][kolom - 1] + "Silahkan pilih kursi lain.");
+                continue;
             }
+            break;
 
+            penonton[baris - 1][kolom - 1] = nama;   
+            
             System.out.print("Input penonton lainnya? (y/n): ");
             pilihan = sc.nextLine();
 
