@@ -5,27 +5,58 @@ import java.util.Scanner;
 public class BioskopWithScanner23 {
     public static void main(String[] args) {
     Scanner sc = new Scanner(System.in);
-    int baris, kolom;
+    int baris, kolom, menu;
     String nama, pilihan;
     String[][] penonton = new String[4][2];
 
     while (true) {
-    System.out.print("Masukkan nama: ");
-    nama = sc.nextLine();
-    System.out.print("Masukkan baris: ");
-    baris = sc.nextInt();
-    System.out.print("Masukkan kolom: ");
-    kolom = sc.nextInt();
+    System.out.println("MENU BIOSKOP");
+    System.out.println("1. Input Data Penonton");
+    System.out.println("2.Tampilkan Daftar Penonton");
+    System.out.println("3.Exit");
+    System.out.print("Pilih menu: ");
+    menu = sc.nextInt();
     sc.nextLine();
 
-    penonton[baris - 1][kolom - 1] = nama;
+    switch(menu) {
+        case 1: 
+        while (true) {
+            System.out.print("Masukkan  nama: ");
+            nama = sc.nextLine();
+            System.out.print("Masukkan baris: ");
+            baris = sc.nextInt();
+            System.out.print("Masukkan Kolom: ");
+            kolom = sc.nextInt();
+            sc.nextLine();
 
-    System.out.print("Input penonton lainnya? (y/n): ");
-    pilihan = sc.nextLine();
+            penonton[baris - 1][kolom - 1] = nama;
 
-    if (pilihan.equalsIgnoreCase("n")) {
-    break;
+            System.out.print("Input penonton lainnya? (y/n): ");
+            pilihan = sc.nextLine();
+
+             if (pilihan.equalsIgnoreCase("n")) {
+                break;
             }
+        }
+            break;
+
+        case 2 : 
+        System.out.println("Daftar Penonton");
+        for (int i = 0; i < penonton.length; i++) {
+            for (int j = 0; j < penonton.length; j++) {
+                System.out.println("Baris " + (i +1) + ", kolom " + (j + 1) + ": " + penonton[i][j]);
+            }
+        }
+            break;
+
+        case 3 :
+            System.out.println("Keluar dari menu, Terimakasih!");
+            sc.close();
+            return;
+            
+        default: 
+        System.out.println("menu tidak tersedia");
+    }  
         }
     }
 }
