@@ -39,7 +39,7 @@ public class BioskopWithScanner23 {
             break;
 
             penonton[baris - 1][kolom - 1] = nama;   
-            
+
             System.out.print("Input penonton lainnya? (y/n): ");
             pilihan = sc.nextLine();
 
@@ -53,7 +53,8 @@ public class BioskopWithScanner23 {
         System.out.println("Daftar Penonton");
         for (int i = 0; i < penonton.length; i++) {
             for (int j = 0; j < penonton.length; j++) {
-                System.out.println("Baris " + (i +1) + ", kolom " + (j + 1) + ": " + penonton[i][j]);
+                String isi = (penonton[1][j] == null) ? "***" : penonton[i][j];
+                System.out.println("Baris " + (i +1) + ", kolom " + (j + 1) + ": " + isi);
             }
         }
             break;
