@@ -9,6 +9,23 @@ public class Kafe23 {
     int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
     return hargaTotal;
 }
+    public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
+        int diskon = 0;
+
+        if (kodePromo.equals("DISKON50")) {
+            diskon += total * 50 / 100;
+        } else if (kodePromo.equals("DISKON30")) {
+            diskon += total * 30 / 100;
+        } else {
+            System.out.println("Kode promo invalid");
+        }
+
+        if (isMember) {
+            diskon += total * 10 / 100;
+        }
+
+        return diskon;
+    }
     public static void Menu(String namaPelanggan, boolean isMember, int jamKunjung) {
     System.out.println("Selamat datang, " + namaPelanggan + "!");
     if (isMember) {
@@ -46,7 +63,7 @@ public class Kafe23 {
      System.out.print("\nBerapa jenis menu yang ingin dipesan? ");
         int jumlahJenis = galih.nextInt();
 
-        int totalBayar = 0;
+        int totalHarga = 0;
         int pesananKe = 1;
 
         while (pesananKe <= jumlahJenis) {
@@ -62,11 +79,19 @@ public class Kafe23 {
     System.out.print("Masukkan jumlah item yang ingin dipesan: ");
     int banyakItem = galih.nextInt();
 
-    totalBayar += hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
+    totalHarga += hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
     pesananKe++;
+        }
+    galih.nextLine();
+    System.out.print("\nMasukkan kode promo: ");
+    String kodePromo = galih.nextLine();
 
-    System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
+    int diskon = hitungDiskon(totalHarga, kodePromo, member);
+    int totalBayar = totalHarga - diskon;
+
+    System.out.println("\nTotal harga     : Rp" + totalHarga);
+    System.out.println("Besar diskon    : Rp" + diskon);
+    System.out.println("Total dibayar   : Rp" + totalBayar);
 }
 
-}
 }
