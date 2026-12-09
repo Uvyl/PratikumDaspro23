@@ -32,26 +32,41 @@ public class Kafe23 {
     public static void main(String[] args) {
      Scanner galih = new Scanner(System.in);
     
-    System.out.println("Masukkan nama pelangan: ");
+    System.out.println("Masukkan nama pelanggan: ");
     String nama = galih.nextLine();
     
     System.out.println("Apakah member? (y/n): ");
     String jawab = galih.nextLine();
     boolean member = jawab.equalsIgnoreCase("y");
 
-    System.out.println("Masukkan jam kunjung (0-23");
+    System.out.println("Masukkan jam kunjung (0-23)");
     int jam = galih.nextInt();
 
     Menu(nama, member, jam );
+     System.out.print("\nBerapa jenis menu yang ingin dipesan? ");
+        int jumlahJenis = galih.nextInt();
 
-     System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
-    int pilihanMenu = galih.nextInt();
+        int totalBayar = 0;
+        int pesananKe = 1;
+
+        while (pesananKe <= jumlahJenis) {
+            System.out.println("\nPesanan ke-" + pesananKe);
+            System.out.print("Masukkan nomor menu yang ingin Anda pesan: ");
+            int pilihanMenu = galih.nextInt();
+
+            if (pilihanMenu < 1 || pilihanMenu > 6) {
+                System.out.println("Menu tidak tersedia");
+                continue;
+            }
+            
     System.out.print("Masukkan jumlah item yang ingin dipesan: ");
     int banyakItem = galih.nextInt();
 
-    int totalBayar = hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
+    totalBayar += hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
+    pesananKe++;
 
     System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
 }
 
+}
 }
