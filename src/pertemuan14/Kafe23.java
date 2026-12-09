@@ -43,6 +43,15 @@ public class Kafe23 {
     int jam = galih.nextInt();
 
     Menu(nama, member, jam );
+
+     System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
+    int pilihanMenu = galih.nextInt();
+    System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+    int banyakItem = galih.nextInt();
+
+    int totalBayar = hitungTotalHargaNoAbsen(pilihanMenu, banyakItem);
+
+    System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
 }
 
 }
