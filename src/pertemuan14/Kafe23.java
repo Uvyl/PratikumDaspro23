@@ -1,11 +1,15 @@
 package pertemuan14;
 
-public class Kafe23 {
-    public static void Menu(String namaPelanggan, boolean isMember) {
-    System.out.println("Selamat datang, " + namaPelanggan + "!");
+import java.util.Scanner;
 
+public class Kafe23 {
+    public static void Menu(String namaPelanggan, boolean isMember, int jamKunjung) {
+    System.out.println("Selamat datang, " + namaPelanggan + "!");
     if (isMember) {
         System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian!");
+    }
+    if (jamKunjung >= 14 && jamKunjung <= 16) {
+        System.out.println("Happy Hour! Diskon 20% untuk semua minuman");
     }
 
     System.out.println("===== MENU RESTO KAFE =====");
@@ -20,7 +24,19 @@ public class Kafe23 {
     
     }
     public static void main(String[] args) {
-    Menu("Andi", true);
+     Scanner galih = new Scanner(System.in);
+    
+    System.out.println("Masukkan nama pelangan: ");
+    String nama = galih.nextLine();
+    
+    System.out.println("Apakah member? (y/n): ");
+    String jawab = galih.nextLine();
+    boolean member = jawab.equalsIgnoreCase("y");
+
+    System.out.println("Masukkan jam kunjung (0-23");
+    int jam = galih.nextInt();
+
+    Menu(nama, member, jam );
 }
 
 }
