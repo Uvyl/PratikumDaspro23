@@ -17,11 +17,12 @@ public class HitungBalok23 {
         t = input.nextInt();
 
         L = p * l; 
-
+        L = hitungLuas(p, L);
         System.out.println("Luas Persegi panjang adalah: " + L);
         vol = p *l * t;
+        vol = hitungVolume(t, L, vol);
         System.out.println("Volume balok adalah: " + vol);
-}
+    }
     static int hitungLuas(int pjg, int lb) {
         int luas = pjg * lb;
         return luas; 
@@ -30,4 +31,6 @@ public class HitungBalok23 {
         int volume = hitungLuas(a, b) * tinggi;
         return volume;
     }
+    
 }
+
