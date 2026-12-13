@@ -80,10 +80,28 @@ public class RekapLaundry23 {
     }
 
     public static void main(String[] args) {
-        String[] layanan = {"Cuci Kering", "Cuci Setrika", "Setrika Saja", "Express"};
-        int[] harga = {6000, 8000, 5000, 12000};
-        String[] hari = {"Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"};
-        int[][] data = new int[layanan.length][hari.length];
+        System.out.print("Masukkan jumlah layanan: ");
+        int jumlahLayanan = galih.nextInt();
+        System.out.print("Masukkan jumlah hari: ");
+        int jumlahHari = galih.nextInt();
+        galih.nextLine();
+
+        String[] layanan = new String[jumlahLayanan];
+        int[] harga = new int[jumlahLayanan];
+        for (int i = 0; i < jumlahLayanan; i++) {
+            System.out.print("Nama layanan ke-" + (i + 1) + ": ");
+            layanan[i] = galih.nextLine();
+            System.out.print("Harga per kg layanan " + layanan[i] + ": Rp");
+            harga[i] = galih.nextInt();
+            galih.nextLine();
+        }
+
+        String[] hari = new String[jumlahHari];
+        for (int j = 0; j < jumlahHari; j++) {
+            hari[j] = "Hari ke-" + (j + 1);
+        }
+
+        int[][] data = new int[jumlahLayanan][jumlahHari];
 
         inputData(data, layanan, hari);
 
